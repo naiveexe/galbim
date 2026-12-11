@@ -27,3 +27,8 @@ Homestead.yaml
 Thumbs.db
 env
 bin/*.exe
+
+# Catatan lokal (tidak ikut repo)
+/installer
+AGENTS.md
+CLAUDE.md

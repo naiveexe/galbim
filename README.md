@@ -1,58 +1,58 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Galbim Downloader
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website alat file serba-ada: **olah PDF/dokumen** (ala iLovePDF) dan **download video/audio/gambar dari link** (ala SaveFrom), dalam satu tempat.
 
-## About Laravel
+🌐 Live: **https://galbim.my.id**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Proyek kelompok mata kuliah Pemrograman Web 2 — Teknik Informatika.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Nama | NIM |
+|---|---|
+| Sulthan Ghathfan Naufal Abbad | 231011401832 |
+| Sultan Alif Syahbana | 231011400662 |
+| Bima Pratama Setiawan | 231011400648 |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur
 
-## Learning Laravel
+**Downloader dari link** — tempel link video/postingan, pilih format (MP4, MP3, JPG, PNG), lalu download. Hasilnya bisa diputar di PC, Android, dan iOS.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Alat PDF & dokumen** (sebagian besar diproses langsung di browser):
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Atur PDF:** gabung, pisah, atur halaman, putar, potong
+- **Optimalkan:** kompres PDF, OCR
+- **Konversi:** JPG ⇄ PDF, PDF ke Markdown, Word/Excel/PowerPoint/HTML ke PDF, PDF ke Word
+- **Edit:** tambah teks, tanda tangan, watermark, nomor halaman
+- **Keamanan:** samarkan (redact) dan bandingkan PDF
+- **Gambar:** ubah format dan kompres gambar
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Akun pengguna** — daftar/masuk, login dengan Google, lupa password via email. Beberapa alat khusus untuk pengguna yang sudah masuk (tetap gratis).
 
-## Agentic Development
+## Teknologi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Backend:** Laravel 13 (PHP 8.3+), database SQLite
+- **Frontend:** Blade, HTML, CSS, JavaScript
+- **Downloader:** yt-dlp + ffmpeg, diproses oleh worker antrean (`php artisan sedot:worker`)
+- **Email:** Resend · **Login sosial:** Google OAuth (Socialite)
+- **Hosting:** Ubuntu Server + Nginx + PHP-FPM, dipublikasikan lewat Cloudflare Tunnel
 
-```bash
-composer require laravel/boost --dev
+## Menjalankan di komputer sendiri (Laragon / Windows)
 
-php artisan boost:install
-```
+1. Clone repo ke `C:\laragon\www\galbim`, lalu buka terminal di folder itu.
+2. Install library dan siapkan pengaturan:
+   ```sh
+   composer install
+   copy .env.example .env
+   php artisan key:generate
+   type nul > database\database.sqlite
+   php artisan migrate
+   ```
+3. Taruh `yt-dlp.exe` dan `ffmpeg.exe` di folder `bin/` (tidak ikut di repo karena ukurannya besar).
+4. Jalankan worker downloader di terminal terpisah:
+   ```sh
+   php artisan sedot:worker
+   ```
+5. Buka **http://galbim.test** (Laragon otomatis membuat alamat ini).
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Isi `.env` untuk fitur opsional: `RESEND_API_KEY` (email lupa password), `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` (login Google), `ILOVEAPI_PUBLIC_KEY` (konversi dokumen Office).
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> File `.env`, database, dan program di `bin/` sengaja tidak di-upload ke GitHub demi keamanan.
